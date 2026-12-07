@@ -4,16 +4,57 @@
 
 两次观测相隔数月，怎样判断脉冲星在这段时间里转了多少圈？这就是脉冲星计时中的**相位连接**问题。APOLLO-Timing 读取初始计时模型（`.par`）和脉冲到达时间（TOA，存于 `.tim`），搜索能解释各次观测的整周数，再拟合自转、位置和轨道参数。若几种脉冲编号都能解释数据，程序会保留备选解。计时残差小，本身并不能证明整周数正确。
 
-## 安装并运行
+## 安装
 
-在 Linux 或 WSL 下安装 Python 3.11 或更高版本，然后在仓库根目录运行：
+APOLLO-Timing 0.8.5 需要 Python 3.11 或更高版本，支持 Linux 和 WSL。可按使用场景选择以下任一方式。
+
+### pip 安装（PyPI）
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install .
+python -m pip install "apollo-timing==0.8.5"
 apollo-timing --version
+```
+
+### Conda 安装
+
+在源码仓库根目录运行以下命令，创建 Conda 环境并从 PyPI 安装 APOLLO-Timing：
+
+```bash
+conda env create -f environment.yml
+conda activate apollo-timing
+apollo-timing --version
+```
+
+### Docker 安装
+
+在源码仓库根目录构建并检查镜像：
+
+```bash
+docker build -t apollo-timing:0.8.5 .
+docker run --rm apollo-timing:0.8.5 --version
+```
+
+运行本地数据时，将输入目录以只读方式挂载，并为结果指定可写目录。若使用本地星历或台站钟差文件，也需挂载相应目录，并在命令中加入 `--ephem-dir` 或 `--clock-dir`：
+
+```bash
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  -v "$PWD/data:/data:ro" \
+  -v "$HOME/apollo-runs:/runs" \
+  apollo-timing:0.8.5 \
+  --par /data/source.par --tim /data/observations.tim --output /runs/source
+```
+
+### 开发安装
+
+在源码仓库根目录运行：
+
+```bash
+python -m pip install -e '.[test]'
+PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider
 ```
 
 准备好太阳系星历和台站钟差文件后，给出自己的 PAR 和 TIM 文件即可开始搜索。每个新任务请使用单独的输出目录。

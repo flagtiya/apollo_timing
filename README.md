@@ -35,18 +35,56 @@ relative pulse-path recovery, saved-file reload, and resume validation.
 
 ## Installation
 
-Use Linux or WSL with Python 3.11 or later. Run from the source root:
+APOLLO-Timing 0.8.5 requires Python 3.11 or later and is supported on Linux or WSL. Choose one installation method.
+
+### pip (PyPI)
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install .
+python -m pip install "apollo-timing==0.8.5"
 apollo-timing --version
 ```
 
-Ephemerides, observatory clocks and PRESTO are obtained separately. Replace the PAR, TIM, FITS and resource paths below with your own files. Use a different output directory for each new run.
+### Conda
 
+From the repository root, create an environment that installs Python and APOLLO-Timing:
+
+```bash
+conda env create -f environment.yml
+conda activate apollo-timing
+apollo-timing --version
+```
+
+### Docker
+
+From a checkout of this repository, build and verify the image:
+
+```bash
+docker build -t apollo-timing:0.8.5 .
+docker run --rm apollo-timing:0.8.5 --version
+```
+
+To run on local data, mount the input directory read-only and a writable output directory. Add mounts and the matching `--ephem-dir` or `--clock-dir` options when using local ephemerides or observatory clock files:
+
+```bash
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  -v "$PWD/data:/data:ro" \
+  -v "$HOME/apollo-runs:/runs" \
+  apollo-timing:0.8.5 \
+  --par /data/source.par --tim /data/observations.tim --output /runs/source
+```
+
+### Development install
+
+From the source root:
+
+```bash
+python -m pip install -e '.[test]'
+PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider
+```
 ## Bundled Examples
 
 Run these commands from the repository root after installation. Set the ephemeris directory to your own resource location. Examples use DE421 unless noted otherwise.
