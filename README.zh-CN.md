@@ -1,6 +1,6 @@
 # APOLLO-Timing 0.8.5
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [双星计时论文](https://doi.org/10.3847/2041-8213/aec9fb) · [引用格式](#引用)
 
 两次观测相隔数月，怎样判断脉冲星在这段时间里转了多少圈？这就是脉冲星计时中的**相位连接**问题。APOLLO-Timing 读取初始计时模型（`.par`）和脉冲到达时间（TOA，存于 `.tim`），搜索能解释各次观测的整周数，再拟合自转、位置和轨道参数。若几种脉冲编号都能解释数据，程序会保留备选解。计时残差小，本身并不能证明整周数正确。
 
@@ -354,6 +354,14 @@ apollo-observe --help
 apollo-foldbank --help
 ```
 
-## 许可与引用
+## 许可
 
-软件采用 [MIT 许可证](LICENSE)。科研工作中使用本软件，请引用 Wen, Y. R. et al. (2026), “APOLLO-Timing: Annealed Phase - Orbit Lattice Linking across Observations for Binary Pulsar Timing,” [arXiv:2611.06640](https://arxiv.org/abs/2611.06640)。
+软件采用 [MIT 许可证](LICENSE)。
+
+## 引用
+
+如果你的研究使用了 APOLLO-Timing，请引用这篇双星计时方法论文。
+
+Wen, Y. R., et al. 2027, “APOLLO-Timing: Annealed Phase-orbit Lattice Linking across Observations for Binary Pulsar Timing,” *The Astrophysical Journal Letters*, **1014**, L18. [doi:10.3847/2041-8213/aec9fb](https://doi.org/10.3847/2041-8213/aec9fb)
+
+2026 年 12 月 23 日在线发表。预印本见 [arXiv:2611.06640](https://arxiv.org/abs/2611.06640)。

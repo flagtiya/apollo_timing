@@ -1,6 +1,6 @@
 # APOLLO-Timing 0.8.5
 
-English | [中文](README.zh-CN.md)
+English | [中文](README.zh-CN.md) · [Binary pulsar timing paper](https://doi.org/10.3847/2041-8213/aec9fb) · [Citation](#citation)
 
 APOLLO-Timing provides isolated and binary pulsar timing through command-line and Python interfaces.
 
@@ -414,6 +414,8 @@ apollo-foldbank --help
 
 ## Citation
 
-If you use APOLLO-Timing in scientific work, cite:
+If you use APOLLO-Timing in your research, please cite the binary pulsar timing paper.
 
-Wen, Y. R. et al. (2026), “APOLLO-Timing: Annealed Phase - Orbit Lattice Linking across Observations for Binary Pulsar Timing,” [arXiv:2611.06640](https://arxiv.org/abs/2611.06640).
+Wen, Y. R., et al. 2027, “APOLLO-Timing: Annealed Phase-orbit Lattice Linking across Observations for Binary Pulsar Timing,” *The Astrophysical Journal Letters*, **1014**, L18. [doi:10.3847/2041-8213/aec9fb](https://doi.org/10.3847/2041-8213/aec9fb)
+
+Published online on 23 December 2026. Preprint available at [arXiv:2611.06640](https://arxiv.org/abs/2611.06640).
