@@ -35,21 +35,25 @@ relative pulse-path recovery, saved-file reload, and resume validation.
 
 ## Installation
 
-APOLLO-Timing 0.8.5 requires Python 3.11 or later and is supported on Linux or WSL. Choose one installation method.
+APOLLO-Timing 0.8.5 requires Python 3.11 or later and is supported on Linux or WSL. Choose one of the methods below.
 
-### pip (PyPI)
+If you downloaded `apollo_timing-main.zip`, extract it and open a terminal in `apollo_timing-main`, the directory containing `pyproject.toml`. If you cloned the repository, start in its root directory.
+
+### Install from source with pip
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install "apollo-timing==0.8.5"
+python -m pip install .
 apollo-timing --version
 ```
 
+The final `.` in `python -m pip install .` tells pip to install APOLLO-Timing from the current directory. Pip may still download dependencies.
+
 ### Conda
 
-From the repository root, create an environment that installs Python and APOLLO-Timing:
+Conda creates a Python 3.11 environment and uses pip to install APOLLO-Timing from the same source directory.
 
 ```bash
 conda env create -f environment.yml

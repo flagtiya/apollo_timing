@@ -6,21 +6,25 @@
 
 ## 安装
 
-APOLLO-Timing 0.8.5 需要 Python 3.11 或更高版本，支持 Linux 和 WSL。可按使用场景选择以下任一方式。
+APOLLO-Timing 0.8.5 需要 Python 3.11 或更高版本，支持 Linux 和 WSL。任选以下一种方式安装即可。
 
-### pip 安装（PyPI）
+如果下载的是 `apollo_timing-main.zip`，请先解压，再进入包含 `pyproject.toml` 的 `apollo_timing-main` 目录。如果用 Git 克隆了仓库，请在仓库根目录运行安装命令。
+
+### 用 pip 从源码安装
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install "apollo-timing==0.8.5"
+python -m pip install .
 apollo-timing --version
 ```
 
+`python -m pip install .` 末尾的 `.` 表示当前目录，不能省略。pip 会从该目录安装 APOLLO-Timing，安装依赖包时仍可能需要联网。
+
 ### Conda 安装
 
-在源码仓库根目录运行以下命令，创建 Conda 环境并从 PyPI 安装 APOLLO-Timing：
+Conda 会创建 Python 3.11 环境，并调用 pip 从当前目录安装 APOLLO-Timing。
 
 ```bash
 conda env create -f environment.yml
